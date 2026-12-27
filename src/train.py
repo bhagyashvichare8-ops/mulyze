@@ -25,3 +25,8 @@ for name, score in [("senders rule", test.senders), ("model", ml)]:
 top = test.assign(s=ml).nlargest(100, "s")
 new = top[~top.index.isin(known)]
 print("top 100 new mules:", new.is_mule.sum(), "of", len(new))
+rule = test.senders * test.in_ACH
+top = test.assign(s=rule).nlargest(100, "s")
+print("ACH rule PR-AUC:",
+      round(average_precision_score(y, rule), 4),
+      "| mules in top 100:", top.is_mule.sum())

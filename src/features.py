@@ -28,4 +28,9 @@ def build(df):
     bad = df[df["Is Laundering"] == 1]
     mules = set(bad.src) & set(bad.dst)
     f["is_mule"] = f.index.isin(mules).astype(int)
+    fmt = df["Payment Format"]
+    fmt_out = pd.crosstab(df.src, fmt, normalize="index")
+    fmt_in = pd.crosstab(df.dst, fmt, normalize="index")
+    f = f.join(fmt_out.add_prefix("out_"))
+    f = f.join(fmt_in.add_prefix("in_"))
     return f.drop(columns=["first_out", "first_in"])
