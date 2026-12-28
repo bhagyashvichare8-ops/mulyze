@@ -8,7 +8,10 @@ names = {"out_count": "Payments sent",
          "usd_out": "USD sent",
          "usd_in": "USD received",
          "out_in_ratio": "USD sent / received",
-         "hours_to_first_send": "Hours to first send"}
+         "hours_to_first_send": "Hours to first send",
+         "sender_spread": "Avg accounts its senders pay",
+         "receiver_crowd": "Avg senders of its receivers",
+         "two_way": "Two-way partners"}
 
 def describe(col, v):
     if pd.isna(v):
