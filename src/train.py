@@ -30,3 +30,14 @@ top = test.assign(s=rule).nlargest(100, "s")
 print("ACH rule PR-AUC:",
       round(average_precision_score(y, rule), 4),
       "| mules in top 100:", top.is_mule.sum())
+import pandas as pd
+scores = pd.DataFrame({"Model": ml,
+                       "Senders rule": test.senders,
+                       "ACH rule": test.senders * test.in_ACH},
+                      index=test.index)
+perf = {n: {m: int(y.loc[scores[m].nlargest(n).index].sum())
+            for m in scores}
+        for n in [10, 25, 50, 100, 200, 500]}
+pd.DataFrame(perf).T.to_csv("perf.csv", index_label="budget")
+auc = {m: average_precision_score(y, scores[m]) for m in scores}
+pd.Series(auc, name="PR-AUC").to_csv("auc.csv", index_label="method")

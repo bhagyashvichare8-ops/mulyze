@@ -27,3 +27,12 @@ for r in trail[trail.account == acc].itertuples():
     a, b = (r.other, acc) if r.direction == "in" else (acc, r.other)
     lines.append(f'"{a}" -> "{b}" [label="{r.payments}"]')
 st.graphviz_chart("\n".join(lines + ["}"]))
+st.divider()
+st.header("Model performance")
+perf = pd.read_csv("perf.csv")
+st.write("True mules found for each alert budget")
+st.dataframe(perf, hide_index=True)
+st.line_chart(perf, x="budget")
+st.dataframe(pd.read_csv("auc.csv"), hide_index=True)
+st.info("Synthetic data: ACH makes up most laundering payments, "
+        "so scores may not carry over to real banks.")
