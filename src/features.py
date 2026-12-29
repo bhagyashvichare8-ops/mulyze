@@ -1,8 +1,8 @@
 import pandas as pd
 
-def load():
+def load(path="data/HI-Small_Trans.csv"):
     ids = ["From Bank", "Account", "To Bank", "Account.1"]
-    df = pd.read_csv("data/HI-Small_Trans.csv",
+    df = pd.read_csv(path,
                      dtype={c: str for c in ids},
                      parse_dates=["Timestamp"])
     df["src"] = df["From Bank"] + "_" + df["Account"]
